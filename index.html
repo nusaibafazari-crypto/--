@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدينة النظام العشري – الصف السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7fa;--ink:#12304a;--mute:#52697c;--card:#fff;--line:#d3e0e8;--int:#1f9d8f;--dec:#e4577a;--sun:#ffc933;--ok:#1b8a5a;--bad:#c93a3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1c28;--ink:#e6f0f7;--mute:#9db2c3;--card:#16293a;--line:#2a4358;--int:#3cc4b4;--dec:#ff7b9c;--sun:#ffd24d;--ok:#4fd197;--bad:#ff7a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1c28;--ink:#e6f0f7;--mute:#9db2c3;--card:#16293a;--line:#2a4358;--int:#3cc4b4;--dec:#ff7b9c;--sun:#ffd24d;--ok:#4fd197;--bad:#ff7a7a;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Readex Pro","Segoe UI",Tahoma,sans-serif;line-height:1.9}
+h1,h2,h3{font-family:Lalezar,"Readex Pro",Tahoma,sans-serif;font-weight:400;line-height:1.3;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{padding:36px 0 8px}
+h1{font-size:clamp(2.6rem,9vw,4.6rem)}
+.sub{color:var(--mute);margin:6px 0 14px;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:2px 14px;font-size:.92rem}
+.map{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.map a{flex:1 0 140px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;border-top:5px solid var(--int)}
+.map a:nth-child(n+4){border-top-color:var(--dec)}
+.map b{display:block;font-family:Lalezar,sans-serif;font-weight:400;font-size:1.15rem}
+.map small{color:var(--mute)}
+.tl{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:22px 0 4px;direction:rtl}
+.tl i{display:block;border-left:2px solid var(--bg)}
+.tlt{color:var(--mute);font-size:.88rem}
+section{padding:34px 0 6px}
+h2{font-size:1.9rem;margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 16px;max-width:64ch}
+.key{display:inline-block;background:var(--sun);color:#12304a;border-radius:10px;padding:0 12px;font-weight:600;font-size:.95rem;margin-bottom:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+label{font-weight:600;display:block;margin-bottom:6px}
+input[type=text]{font:inherit;font-size:1.4rem;width:100%;max-width:240px;padding:6px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);direction:ltr;text-align:center}
+input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.board{direction:ltr;display:flex;gap:6px;margin-top:18px;overflow-x:auto;padding-bottom:6px}
+.col{flex:1 0 84px;border-radius:14px;padding:8px 4px;text-align:center;color:#fff}
+.col.i{background:var(--int)}.col.d{background:var(--dec)}
+.col .n{font-size:.78rem;line-height:1.4;min-height:2.4em;display:flex;align-items:center;justify-content:center;font-weight:600}
+.col .g{font-family:Lalezar,Tahoma,sans-serif;font-size:2.8rem;line-height:1.2}
+.col .v{font-size:.78rem;direction:ltr}
+.dot{flex:0 0 30px;display:flex;align-items:center;justify-content:center;font-family:Lalezar,sans-serif;font-size:3rem;color:var(--sun)}
+.exp{direction:ltr;margin-top:14px;font-size:1.1rem;text-align:left;overflow-wrap:anywhere}
+.note{margin:10px 0 0;color:var(--mute);font-size:.95rem}
+.row2{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 16px;min-height:44px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--sun);color:#12304a;border-color:var(--sun);font-weight:600}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;direction:ltr}
+.cards button{font-family:Lalezar,sans-serif;font-size:2rem;min-width:110px;position:relative}
+.cards button em{position:absolute;top:-10px;right:-8px;background:var(--dec);color:#fff;border-radius:50%;width:26px;height:26px;font:600 .9rem/26px "Readex Pro",sans-serif;font-style:normal}
+.res{direction:ltr;font-family:Lalezar,sans-serif;font-size:2.4rem;text-align:center;margin:6px 0;overflow-wrap:anywhere}
+.say{text-align:center;font-weight:600}
+.fb{min-height:1.9em;font-weight:600;margin-top:6px}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+ol,ul{margin:6px 0;padding-inline-start:22px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-size:.95rem}
+td,th{border:1px solid var(--line);padding:4px 10px;text-align:start}
+.tw{overflow-x:auto}
+.pass{display:grid;gap:12px}
+.pass .row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.pass .row label{margin:0;flex:1 1 240px}
+.pass input{max-width:230px}
+[hidden]{display:none!important}
+.bar2{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:16px}
+.bar2 input{max-width:220px;font-size:1.1rem;direction:rtl}
+.bar2 .pt{font-family:Lalezar,sans-serif;font-size:1.3rem;margin-inline-start:auto}
+.prog{flex:1 0 100%;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--int);transition:width .3s}
+.toast{flex:1 0 100%;min-height:1.6em;font-weight:600;color:var(--ok);margin:0}
+.chal{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.chal.done{border-top-color:var(--ok)}
+.chal.done label::after{content:" ✓";color:var(--ok)}
+.cert{border:6px double var(--sun);border-radius:22px;background:var(--card);text-align:center;padding:30px 18px}
+.cert h2{font-size:2.4rem}
+.cert .nm{font-family:Lalezar,sans-serif;font-size:2.4rem;color:var(--dec);margin:8px 0;overflow-wrap:anywhere}
+.pill{position:fixed;left:14px;bottom:0;margin-bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:20px;padding:2px 16px;font-weight:600;z-index:5}
+@media print{.wrap>*:not(#cert),.pill{display:none!important}}
+footer{padding:36px 0 40px;color:var(--mute);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar2"><label for="nm" style="margin:0">اسمك:</label><input id="nm" type="text" maxlength="40" placeholder="اكتبي اسمك للبدء" autocomplete="name"><button class="go" id="ns">ابدئي</button><span id="hi"></span><span class="pt" id="pt"></span><div class="prog"><i id="pg"></i></div><p class="toast" id="tb" aria-live="polite"></p></div>
+<header>
+<h1>مدينة النظام العشري</h1>
+<p class="sub">قيمة الرقم تتحدد بمنزلته. اعبري خمس محطات، وفي كل محطة مفتاح رياضي يفتح لك التي بعدها.</p>
+<div class="chips"><span>الصف السادس</span><span>حصة واحدة · ٣٥ دقيقة</span><span>كامبريدج – سلطنة عُمان</span><span>الدرس ١٢-٢</span></div>
+<nav class="map" aria-label="محطات الرحلة">
+<a href="#s1"><b>المحطة ١</b><small>قيمة الرقم</small></a>
+<a href="#s2"><b>المحطة ٢</b><small>ترتيب الأعداد</small></a>
+<a href="#s3"><b>المحطة ٣</b><small>التقريب</small></a>
+<a href="#s4"><b>المحطة ٤</b><small>الضرب في ١٠ و١٠٠</small></a>
+<a href="#s5"><b>المحطة ٥</b><small>القسمة على ١٠ و١٠٠</small></a>
+</nav>
+<div class="tl" role="img" aria-label="توزيع زمن الحصة"><i style="flex:3;background:#7c93a6"></i><i style="flex:4;background:var(--sun)"></i><i style="flex:6;background:var(--int)"></i><i style="flex:4;background:var(--int)"></i><i style="flex:5;background:var(--int)"></i><i style="flex:4;background:var(--dec)"></i><i style="flex:4;background:var(--dec)"></i><i style="flex:5;background:var(--ink)"></i></div>
+<div class="tlt">توزيع الزمن: تعلم قبلي ٣ د · تمهيد ٤ د · المحطات ٦ + ٤ + ٥ + ٤ + ٤ د · ختام ٥ د</div>
+</header>
+
+<section id="warm">
+<h2>التمهيد: متجر الريال العُماني</h2>
+<div class="panel">
+<div class="tw"><table><tr><th>السلعة</th><th>السعر</th></tr><tr><td>دفتر</td><td>٠,٤٥٠ ريال</td></tr><tr><td>قلم</td><td>٠,٢٥٠ ريال</td></tr><tr><td>ممحاة</td><td>٠,١٥٠ ريال</td></tr></table></div>
+<ol><li>أي السلع أغلى سعرًا؟</li><li>ما الفرق بين ٠,٤٥ و٠,٤٥٠؟</li><li>كم يساوي سعر الدفتر عند ضربه في ١٠؟</li></ol>
+<p class="note">نتعامل كل يوم مع الريال العُماني، ونحتاج إلى قراءة الأعداد العشرية بدقة ومقارنة الأسعار. الرياضيات تجعلنا مستهلكات واعيات.</p>
+</div>
+</section>
+
+<section id="s1">
+<span class="key">مفتاح المحطة ١: المنزلة تحدد القيمة</span>
+<h2>مدينة المنازل: قيمة الرقم</h2>
+<p class="lead">اكتبي عددًا (حتى ٦ منازل صحيحة ومنزلتين عشريتين) وشاهدي قيمة كل رقم. جرّبي ٣٤٢٥٦١,٤٧.</p>
+<div class="panel">
+<label for="num">العدد</label>
+<input id="num" type="text" inputmode="decimal" value="342561.47" autocomplete="off" maxlength="9">
+<div class="board" id="bd" aria-live="polite"></div>
+<div class="exp" id="exp"></div>
+<div class="chal" data-k="s1"></div>
+<p class="note">الأخضر للأعداد الصحيحة والوردي للكسور العشرية. الرقم ٤ في عشرات الألوف قيمته ٤٠٠٠٠، وفي الأعشار قيمته ٠,٤.</p>
+</div>
+</section>
+
+<section id="s2">
+<span class="key">مفتاح المحطة ٢: قارني منزلةً بعد منزلة</span>
+<h2>سباق الأعداد العشرية: الترتيب</h2>
+<p class="lead">اضغطي على الأعداد بالترتيب من الأصغر إلى الأكبر. ابدئي بالأعشار، وإذا تساوت انتقلي إلى أجزاء المائة.</p>
+<div class="panel">
+<div class="cards" id="oc"></div>
+<div class="fb" id="of" aria-live="polite"></div>
+<button id="or">إعادة المحاولة</button>
+<p class="note">أيهما أكبر: ٠,٧ أم ٠,٦٩؟ ٠,٧ = ٠,٧٠ وهو أكبر من ٠,٦٩.</p>
+</div>
+</section>
+
+<section id="s3">
+<span class="key">مفتاح المحطة ٣: انظري إلى المنزلة التي بعدها</span>
+<h2>قطار التقريب</h2>
+<p class="lead">لأقرب جزء من عشرة: انظري إلى رقم أجزاء المائة. إذا كان ٥ أو أكثر فزيدي رقم الأعشار واحدًا، وإذا كان أقل من ٥ فأبقيه كما هو.</p>
+<div class="panel">
+<label for="rn">العدد</label>
+<input id="rn" type="text" inputmode="decimal" value="6.27" maxlength="8">
+<div class="res" id="rr"></div>
+<div class="say" id="rs"></div>
+<div class="chal" data-k="s3"></div>
+<p class="note">جرّبي ٣,٧٢ و٤,٣٨ و٧,٦٢ و٥,٤٥.</p>
+</div>
+</section>
+
+<section id="s4">
+<span class="key">مفتاح المحطة ٤: الأرقام تصعد إلى منازل أكبر</span>
+<h2>المصعد العشري: الضرب في ١٠ و١٠٠</h2>
+<p class="lead">عند الضرب تصبح قيمة كل رقم ١٠ أضعاف أو ١٠٠ ضعف، فينتقل إلى منزلة أكبر.</p>
+<div class="panel" id="m1"></div>
+<div class="panel chal" data-k="s4" style="margin-top:12px"></div>
+</section>
+
+<section id="s5">
+<span class="key">مفتاح المحطة ٥: الأرقام تنزل إلى منازل أصغر</span>
+<h2>المصعد العكسي: القسمة على ١٠ و١٠٠</h2>
+<p class="lead">عند القسمة تصبح قيمة كل رقم أصغر، فينتقل إلى منزلة أصغر. انتبهي ألا تخلطي بين ١٠ و١٠٠.</p>
+<div class="panel" id="m2"></div>
+<div class="panel chal" data-k="s5" style="margin-top:12px"></div>
+<details><summary>صحيحة أم خاطئة؟</summary><ul><li>٦,٥ ÷ ١٠ = ٠,٦٥ (صحيحة)</li><li>٨,٢ ÷ ١٠٠ = ٠,٨٢ (خاطئة، والصحيح ٠,٠٨٢)</li></ul></details>
+</section>
+
+<section id="levels">
+<h2>تفريد التعلم</h2>
+<p class="lead">ثلاثة مستويات، لكل طالبة تحدٍّ يناسبها.</p>
+<div class="tabs" id="lt" role="group" aria-label="المستوى"></div>
+<div class="panel" id="lc"></div>
+</section>
+
+<section id="exit">
+<h2>جواز عبور النظام العشري</h2>
+<p class="lead">بطاقة المغادرة: سؤال لكل محطة.</p>
+<div class="panel pass">
+<div class="row"><label for="e1">١. ما قيمة الرقم ٧ في العدد ٣,٧٢؟</label><input id="e1" type="text" inputmode="decimal"></div>
+<div class="row"><label for="e2">٢. رتبي من الأصغر إلى الأكبر: ٠,٤٥ – ٠,٥٤ – ٠,٤٢</label><input id="e2" type="text" placeholder="٠,٤٢ ٠,٤٥ ٠,٥٤"></div>
+<div class="row"><label for="e3">٣. قربي ٦,٨٤ إلى أقرب عدد كامل.</label><input id="e3" type="text" inputmode="decimal"></div>
+<div class="row"><label for="e4">٤. ٢,٥ × ١٠٠ = ؟</label><input id="e4" type="text" inputmode="decimal"></div>
+<div class="row"><label for="e5">٥. ٤,٨ ÷ ١٠ = ؟</label><input id="e5" type="text" inputmode="decimal"></div>
+<div><button class="go" id="ec">تحقّقي من إجاباتي</button><div class="fb" id="ef" aria-live="polite"></div></div>
+</div>
+</section>
+
+<section id="teach">
+<h2>ملاحظات للمعلمة</h2>
+<details><summary>الأهداف الخمسة</summary><ol><li>تحديد قيمة كل رقم في الأعداد الكاملة حتى المليون، وفي الأعداد العشرية ذات المنزلتين العشريتين.</li><li>ترتيب الأعداد العشرية ذات المنزلتين العشريتين.</li><li>التقريب إلى أقرب عدد كامل أو أقرب جزء من عشرة.</li><li>ضرب الأعداد العشرية في ١٠ و١٠٠.</li><li>قسمة الأعداد العشرية على ١٠ و١٠٠.</li></ol></details>
+<details><summary>التقويم أثناء الحصة</summary><div class="tw"><table><tr><th>الوقت</th><th>الأداة</th><th>ما نقيسه</th></tr><tr><td>التعلم القبلي</td><td>أسئلة شفوية</td><td>القيمة المنزلية</td></tr><tr><td>المحطة ١</td><td>بطاقات المنازل</td><td>قيمة الرقم</td></tr><tr><td>المحطة ٢</td><td>ترتيب البطاقات</td><td>مقارنة الأعداد</td></tr><tr><td>المحطة ٣</td><td>خط الأعداد</td><td>التقريب</td></tr><tr><td>المحطتان ٤ و٥</td><td>أسئلة سريعة</td><td>الضرب والقسمة</td></tr><tr><td>الختام</td><td>بطاقة المغادرة</td><td>تحقق الأهداف الخمسة</td></tr></table></div></details>
+<details><summary>تنظيم السبورة</summary><ul><li><b>الجزء ١ – قيمة الرقم:</b> ٣٤٢,٥٦١ والقيمة بحسب المنزلة.</li><li><b>الجزء ٢ – الترتيب والتقريب:</b> ٠,٣٩ أصغر من ٠,٤٥، و٣,٧٢ ≈ ٤.</li><li><b>الجزء ٣ – الضرب والقسمة:</b> × ١٠ القيمة أكبر، ÷ ١٠ القيمة أصغر.</li></ul></details>
+<details><summary>السؤال الذهبي وخاتمة الحصة</summary><p>إذا كان العدد ٠,٤٨، فماذا يحدث لقيمة الرقم ٤ عند ضرب العدد في ١٠؟ وعند قسمته على ١٠؟ فسّري باستخدام القيمة المنزلية.</p><p>اليوم لم نتعلم خمسة قوانين منفصلة، بل اكتشفنا سرًّا واحدًا يجمعها: قيمة الرقم تتحدد بمنزلته.</p></details>
+</section>
+<section id="cert" hidden><div class="cert"><div style="font-size:3rem">🏅</div><h2>شهادة اجتياز</h2><p>تشهد مدينة النظام العشري بأن الطالبة</p><div class="nm" id="cn"></div><p>قد اجتازت درس النظام العشري للصف السادس، وأتمّت المحطات الخمس وجواز العبور.</p><p>مجموع النقاط: <b id="cp"></b> · <span id="cd"></span></p><button class="go" id="pr">طباعة الشهادة</button></div></section>
+<section id="teach2" hidden><h2>قائمة المستخدمات</h2><p class="lead" id="tc">تظهر لصاحبة الصفحة فقط.</p><div class="panel tw"><table id="tl"><thead><tr><th>الاسم</th><th>النقاط</th><th>المهام</th><th>الشهادة</th></tr></thead><tbody></tbody></table></div></section>
+<div class="pill" id="pill" aria-hidden="true"></div>
+<footer>مدينة النظام العشري · الصف السادس</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const ar=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace('.',',');
+const norm=v=>{v=v.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[,٫]/g,'.').replace(/[^0-9.]/g,'');const p=v.split('.');return p.length>1?p[0]+'.'+p.slice(1).join(''):v};
+const keep=e=>{e.target.value=e.target.value.replace(/[^0-9٠-٩.,٫]/g,'')};
+function shift(s,k){let[a,b='']=s.split('.');if(a===''&&b==='')a='0';let dg=a+b,p=a.length+k;
+if(p<0){dg='0'.repeat(-p)+dg;p=0}else if(p>dg.length){dg+='0'.repeat(p-dg.length)}
+let r=(dg.slice(0,p)||'0').replace(/^0+(?=\d)/,''),f=dg.slice(p).replace(/0+$/,'');return f?r+'.'+f:r}
+function round(s,k){let[a,b='']=s.split('.');if(!a)a='0';b=b.padEnd(k+1,'0');
+let n=BigInt(a+b.slice(0,k))+(b[k]>='5'?1n:0n),t=n.toString().padStart(k+1,'0');return k?t.slice(0,-k)+'.'+t.slice(-k):t}
+
+/* المحطة 1 */
+const names=['مئات الألوف','عشرات الألوف','الألوف','المئات','العشرات','الآحاد','الأعشار','أجزاء المائة'],exps=[5,4,3,2,1,0,-1,-2];
+function board(){
+const[i0='',f0='']=norm($('#num').value).split('.');
+const i=i0.slice(-6).padStart(6,'0'),f=f0.slice(0,2).padEnd(2,'0'),d=(i+f).split('');let h='',t=[];
+d.forEach((x,n)=>{if(n===6)h+='<div class="dot" aria-label="الفاصلة العشرية">,</div>';
+const v=shift(x,exps[n]);if(x!=='0')t.push(ar(v));
+h+=`<div class="col ${n<6?'i':'d'}"><div class="n">${names[n]}</div><div class="g">${ar(x)}</div><div class="v">${x==='0'?'٠':ar(v)}</div></div>`});
+$('#bd').innerHTML=h;$('#exp').textContent=t.length?t.join(' + ')+' = '+ar(shift(i+f,-2)):'٠'}
+$('#num').addEventListener('input',e=>{keep(e);board()});board();
+
+/* المحطة 2 */
+const oc=['0.45','0.54','0.39'];let pk=[];
+function ord(){
+$('#oc').innerHTML=oc.map(x=>{const n=pk.indexOf(x);return `<button data-x="${x}" ${n>-1?'disabled':''}>${ar(x)}${n>-1?`<em>${ar(n+1)}</em>`:''}</button>`}).join('');
+const f=$('#of');
+if(pk.length<3){f.textContent='اختاري الأصغر أولًا.';f.className='fb'}
+else{const ok=pk.join()===[...oc].sort((a,b)=>a-b).join();f.textContent=ok?'أحسنتِ! الترتيب: ٠,٣٩ ثم ٠,٤٥ ثم ٠,٥٤':'حاولي مرة أخرى: قارني الأعشار أولًا.';f.className='fb '+(ok?'ok':'no');if(ok)complete('s2',10)}}
+$('#oc').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&pk.length<3){pk.push(b.dataset.x);ord()}});
+$('#or').onclick=()=>{pk=[];ord()};ord();
+
+/* المحطة 3 */
+function rnd(){
+const s=norm($('#rn').value)||'0',w=round(s,0),t=round(s,1),[a,b='']=s.split('.');
+$('#rr').textContent=ar(s)+' ≈ '+ar(t)+'  |  ≈ '+ar(w);
+$('#rs').textContent='لأقرب جزء من عشرة: '+ar(t)+' · لأقرب عدد كامل: '+ar(w)+(b[1]?` (رقم أجزاء المائة ${ar(b[1])})`:'');
+}
+$('#rn').addEventListener('input',e=>{keep(e);rnd()});
+rnd();
+
+/* المحطتان 4 و5 */
+function tool(id,ops,def){
+const r=$(id);r.innerHTML=`<label>العدد</label><input type="text" inputmode="decimal" value="${def}" maxlength="9"><div class="btns">${ops.map((o,n)=>`<button data-n="${n}">${o[0]}</button>`).join('')}</div><div class="res"></div><div class="say"></div>`;
+let cur=ops[0];const inp=r.querySelector('input');
+function up(){const s=norm(inp.value)||'0',k=cur[1],n=Math.abs(k),m=n===1?'١٠':'١٠٠';
+r.querySelector('.res').textContent=ar(s)+(k>0?' × ':' ÷ ')+m+' = '+ar(shift(s,k));
+r.querySelector('.say').textContent=k>0?`كل رقم ينتقل إلى منزلة أكبر، وقيمته تصبح ${n===1?'١٠ أضعاف':'١٠٠ ضعف'}.`:`كل رقم ينتقل إلى منزلة أصغر، وقيمته تصبح ${n===1?'جزءًا من ١٠':'جزءًا من ١٠٠'} مما كانت عليه.`;
+r.querySelectorAll('.btns button').forEach((b,j)=>b.classList.toggle('on',ops[j]===cur))}
+r.querySelector('.btns').onclick=e=>{const b=e.target.closest('button');if(b){cur=ops[+b.dataset.n];up()}};
+inp.addEventListener('input',e=>{keep(e);up()});up()}
+tool('#m1',[['× ١٠',1],['× ١٠٠',2]],'2.5');
+tool('#m2',[['÷ ١٠',-1],['÷ ١٠٠',-2]],'35');
+
+/* المستويات */
+const L=[
+{n:'الأول: الدعم والتأسيس',t:['باستخدام جدول المنازل، حددي قيمة الرقم ٥ في العدد ٢,٥٤.','ضعي إشارة أكبر أو أصغر: ٠,٣٥ □ ٠,٥٣','أكملي: ٢,٤ × ١٠ = □ ، ٣,٦ ÷ ١٠ = □'],k:'٠,٥ ؛ ٠,٣٥ أصغر ؛ ٢٤ ؛ ٠,٣٦'},
+{n:'الثاني: التطبيق والإتقان',t:['اكتبي قيمة الرقم ٧ في العدد ٤٥,٧٢.','رتبي تصاعديًا: ٠,٦٥ – ٠,٥٦ – ٠,٦٢','قربي ٨,٤٧ إلى أقرب عدد كامل.','أوجدي: ٤,٥ × ١٠٠ ، ٧,٢ ÷ ١٠'],k:'٠,٧ ؛ ٠,٥٦ ثم ٠,٦٢ ثم ٠,٦٥ ؛ ٨ ؛ ٤٥٠ ، ٠,٧٢'},
+{n:'الثالث: الإبداع والتحدي',t:['عدد عشري بمنزلتين عشريتين، رقم الأعشار فيه ٦ ورقم أجزاء المائة ٨. اكتبيه.','اكتبي ثلاثة أعداد عشرية بين ٠,٤ و٠,٥.','عدد إذا ضُرب في ١٠٠ كان الناتج ٤٥,٦. فما العدد؟','اشترت طالبة أدوات بمبلغ ٣,٧٥ ريال. أوجدي المبلغ مضروبًا في ١٠، وفسّري ماذا حدث لقيمة الرقم.'],k:'أي عدد على صورة ؟,٦٨ مثل ٣,٦٨ ؛ أمثلة: ٠,٤١ و٠,٤٢ و٠,٤٣ ؛ ٠,٤٥٦ ؛ ٣٧,٥'}];
+let li=0;
+function lev(){
+$('#lt').innerHTML=L.map((l,n)=>`<button data-n="${n}" class="${n===li?'on':''}">المستوى ${l.n.split(':')[0]}</button>`).join('');
+const l=L[li];$('#lc').innerHTML=`<h3>${l.n}</h3><ol>${l.t.map(x=>`<li>${x}</li>`).join('')}</ol><details><summary>مفتاح الإجابات للمعلمة</summary><p>${l.k}</p></details>`}
+$('#lt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){li=+b.dataset.n;lev()}});lev();
+
+/* بطاقة المغادرة */
+$('#ec').onclick=()=>{
+const v=n=>norm($('#e'+n).value);let ok=0,r=[];
+const c=[v(1)==='0.7'&&+v(1)===0.7,(norm($('#e2').value.replace(/ثم|،|-/g,' ')).length,($('#e2').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[,٫]/g,'.').match(/\d+\.?\d*/g)||[]).join()==='0.42,0.45,0.54'),v(3)==='7',+v(4)===250&&v(4)!=='',+v(5)===0.48&&v(5)!==''];
+c.forEach((x,n)=>{if(x)ok++;else r.push(n+1)});
+const f=$('#ef');f.className='fb '+(ok===5?'ok':'no');
+f.textContent=ok===5?'أتممتِ رحلتك في مدينة النظام العشري!':`أجبتِ ${ar(ok)} من ٥ بشكل صحيح. راجعي السؤال ${r.map(ar).join(' و')}.`;if(ok===5)complete('exit',20)};
+</script>
+<script>
+let S={name:'',pts:0,done:{},cert:''},uid=null,col=null;
+const KEYS=['s1','s2','s3','s4','s5','exit'],TOTAL=70,LS='dn_state_v1';
+function toast(m){const t=$('#tb');t.textContent=m;setTimeout(()=>{if(t.textContent===m)t.textContent=''},4000)}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+if(col&&uid&&S.name){try{col.doc(uid).set({name:S.name,pts:S.pts,done:S.done,cert:S.cert||'',t:Date.now()}).catch(()=>{})}catch(e){}}}
+function complete(k,p){
+if(!S.name){toast('اكتبي اسمك في الأعلى أولًا لتحصلي على النقاط.');$('#nm').focus();return false}
+if(S.done[k])return true;
+S.done[k]=p;S.pts=Object.values(S.done).reduce((a,b)=>a+b,0);
+const fin=KEYS.every(x=>S.done[x]);
+if(fin)S.cert=new Date().toLocaleDateString('ar',{year:'numeric',month:'long',day:'numeric'});
+if(window.DecimalCitySCORM){window.DecimalCitySCORM.progress(S.pts,TOTAL,fin);}
+save();render();toast('أحسنتِ! +'+ar(p)+' نقطة');
+if(fin)setTimeout(()=>$('#cert').scrollIntoView({behavior:'smooth'}),400);return true}
+function render(){
+const n=KEYS.filter(k=>S.done[k]).length;
+$('#hi').textContent=S.name?'أهلًا '+S.name:'';
+$('#pt').textContent=ar(S.pts)+' / '+ar(TOTAL)+' نقطة';
+$('#pill').textContent=ar(S.pts)+' نقطة · '+ar(n)+'/٦';
+$('#pg').style.width=(n/KEYS.length*100)+'%';
+document.querySelectorAll('.chal').forEach(c=>c.classList.toggle('done',!!S.done[c.dataset.k]));
+const full=n===KEYS.length;$('#cert').hidden=!full;
+if(full){$('#cn').textContent=S.name;$('#cp').textContent=ar(S.pts);$('#cd').textContent=S.cert}}
+const CH={s1:['ما قيمة الرقم ٧ في العدد ٣٤٢٥٦١,٤٧؟',0.07],s3:['قربي ٥,٤٥ لأقرب جزء من عشرة.',5.5],s4:['٠,٤٦ × ١٠٠ = ؟',46],s5:['٤,٨ ÷ ١٠٠ = ؟',0.048]};
+document.querySelectorAll('.chal').forEach(c=>{const k=c.dataset.k,[q,a]=CH[k];
+c.innerHTML=`<label>تحدي المحطة (+١٠ نقاط): ${q}</label><div class="row2"><input type="text" inputmode="decimal" aria-label="الإجابة"><button class="go">تحقّقي</button></div><div class="fb" aria-live="polite"></div>`;
+const i=c.querySelector('input'),f=c.querySelector('.fb');i.addEventListener('input',keep);
+c.querySelector('button').onclick=()=>{const v=norm(i.value);if(v==='')return;
+if(+v===a){f.textContent='إجابة صحيحة!';f.className='fb ok';complete(k,10)}else{f.textContent='حاولي مرة أخرى.';f.className='fb no'}}});
+async function loadRemote(){if(!col||!uid)return;
+try{const d=await col.doc(uid).get();if(d.exists){const r=d.data();Object.keys(r.done||{}).forEach(k=>{if(KEYS.includes(k)&&!S.done[k])S.done[k]=+r.done[k]||0});
+S.pts=Object.values(S.done).reduce((a,b)=>a+b,0);if(!S.name&&r.name)S.name=String(r.name);if(!S.cert&&r.cert)S.cert=String(r.cert)}}catch(e){}}
+async function setName(){const v=$('#nm').value.trim().slice(0,40);if(!v){toast('اكتبي اسمك أولًا.');return}
+S.name=v;await loadRemote();S.name=v;save();render();toast('أهلًا '+v+'! ابدئي رحلتك.')}
+$('#ns').onclick=setName;$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')setName()});
+$('#pr').onclick=()=>{try{window.print()}catch(e){}};
+function teacherList(){$('#teach2').hidden=false;
+col.onSnapshot(q=>{const rows=q.docs.map(d=>d.data()).sort((a,b)=>(b.pts||0)-(a.pts||0));
+const tb=$('#tl tbody');tb.textContent='';
+rows.forEach(r=>{const tr=document.createElement('tr');
+[r.name||'—',ar(r.pts||0),ar(Object.keys(r.done||{}).length)+' / ٦',r.cert?'✓':'—'].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.appendChild(td)});tb.appendChild(tr)});
+$('#tc').textContent='عدد المستخدمات: '+ar(rows.length)+' (تظهر لصاحبة الصفحة فقط)'},()=>{})}
+(async()=>{
+try{const l=JSON.parse(localStorage.getItem(LS));if(l&&typeof l==='object')S=Object.assign(S,l)}catch(e){}
+$('#nm').value=S.name;render();
+try{if(window.claude&&claude.use){
+const u=await claude.use('user');uid=u?await u.id():null;
+const db=await claude.use('db');if(db)col=db.collection('students');
+await loadRemote();$('#nm').value=S.name;render();
+if(u&&col&&await u.isOwner())teacherList()}}catch(e){}
+})();
+</script>
+
+<script>
+/* SCORM 1.2 integration for the decimal place-value learning activity */
+(function () {
+  let api = null, initialized = false, terminated = false;
+
+  function findAPI(w) {
+    let hops = 0;
+    while (w && hops++ < 500) {
+      try {
+        if (w.API) return w.API;
+        if (!w.parent || w.parent === w) break;
+        w = w.parent;
+      } catch (e) { break; }
+    }
+    return null;
+  }
+
+  function initialize() {
+    api = findAPI(window) || (window.opener ? findAPI(window.opener) : null);
+    if (!api) return;
+    try {
+      const result = api.LMSInitialize("");
+      initialized = result === true || result === "true";
+      if (!initialized) return;
+      const status = api.LMSGetValue("cmi.core.lesson_status");
+      if (!status || status === "not attempted") {
+        api.LMSSetValue("cmi.core.lesson_status", "incomplete");
+      }
+      api.LMSSetValue("cmi.core.score.min", "0");
+      api.LMSSetValue("cmi.core.score.max", "100");
+      api.LMSSetValue("cmi.core.lesson_location", "مدينة النظام العشري");
+      api.LMSCommit("");
+    } catch (e) {}
+  }
+
+  function progress(points, total, finished) {
+    if (!initialized || terminated) return;
+    try {
+      const score = total > 0 ? Math.round((points / total) * 100) : 0;
+      api.LMSSetValue("cmi.core.score.raw", String(score));
+      api.LMSSetValue("cmi.core.lesson_status", finished ? "completed" : "incomplete");
+      api.LMSSetValue("cmi.core.lesson_location", finished ? "completed" : "مدينة النظام العشري");
+      api.LMSCommit("");
+    } catch (e) {}
+  }
+
+  function close() {
+    if (!initialized || terminated) return;
+    terminated = true;
+    try {
+      api.LMSSetValue("cmi.core.exit", "suspend");
+      api.LMSCommit("");
+      api.LMSFinish("");
+    } catch (e) {}
+    initialized = false;
+  }
+
+  initialize();
+  window.DecimalCitySCORM = { progress: progress };
+  window.addEventListener("pagehide", close);
+  window.addEventListener("beforeunload", close);
+})();
+</script>
+
+</body>
+</html>
